@@ -1,0 +1,22 @@
+# .htaccess – Security and routing
+
+# Deny access to temp directories
+<Directory "temp">
+    Require all denied
+</Directory>
+
+# Disable directory listing
+Options -Indexes
+
+# Protect .php files from direct access (except index, process, download)
+<FilesMatch "^(config|security|engine)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Set secure headers (some are already set in PHP)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "no-referrer"
+</IfModule>
